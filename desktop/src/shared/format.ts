@@ -5,7 +5,8 @@ import { getLocale } from "./i18n";
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const en = () => getLocale() === "en";
+const en = () => getLocale() !== "vi";
+const zh = () => getLocale() === "zh";
 const groupSep = () => (en() ? "," : ".");
 const decimal = (s: string) => (en() ? s : s.replace(".", ","));
 
@@ -23,6 +24,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function formatDate(t: number): string {
   const d = new Date(t);
+  if (zh()) return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
   if (en()) return `${MONTHS_EN[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 }
@@ -30,6 +32,7 @@ export function formatDate(t: number): string {
 /** Day and month only: 02/11 (vi) / Nov 2 (en). */
 export function formatDayMonth(t: number): string {
   const d = new Date(t);
+  if (zh()) return `${d.getMonth() + 1}月${d.getDate()}日`;
   return en() ? `${MONTHS_EN[d.getMonth()]} ${d.getDate()}` : `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
 }
 

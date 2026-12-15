@@ -57,7 +57,7 @@ export function LanguageSwitch({ origin, size = "sm", className }: { origin: str
 export function LanguageToggle({ origin }: { origin: string }) {
   const lang = useUi((s) => s.snap?.settings.language ?? getLocale());
   const ref = useRef<HTMLDivElement>(null);
-  const next: Locale = lang === "vi" ? "en" : "vi";
+  const next: Locale = LOCALES[(LOCALES.findIndex((l) => l.id === lang) + 1) % LOCALES.length].id;
   useEffect(() => {
     if (refocus !== origin) return;
     refocus = null;

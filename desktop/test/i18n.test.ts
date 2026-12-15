@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { formatBytes, formatDate, formatDateTime, formatNumber, formatUntil } from "../src/shared/format";
-import { DEFAULT_LOCALE, getLocale, localeFromAcceptLanguage, missingKeys, resolveStartLocale, setLocale, t, tc, tl } from "../src/shared/i18n";
+import { acceptLanguageFor, DEFAULT_LOCALE, getLocale, localeFromAcceptLanguage, missingKeys, resolveStartLocale, setLocale, t, tc, tl } from "../src/shared/i18n";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -113,6 +113,12 @@ describe("AC-I18N-06 API language from Accept-Language", () => {
     expect(localeFromAcceptLanguage("de, fr")).toBeNull();
     expect(localeFromAcceptLanguage("")).toBeNull();
     expect(localeFromAcceptLanguage("en;q=0, vi")).toBe("vi");
+  });
+  it("built-in browser Accept-Language follows the UI language", () => {
+    expect(acceptLanguageFor("zh")).toBe("zh-CN,zh;q=0.9,en;q=0.8");
+    expect(acceptLanguageFor("en")).toBe("en-US,en;q=0.9");
+    expect(acceptLanguageFor("vi")).toBe("vi-VN,vi;q=0.9,en;q=0.8");
+    expect(localeFromAcceptLanguage(acceptLanguageFor("zh"))).toBe("zh");
   });
   it("tl() translates for an explicit language without touching the app language", () => {
     expect(tl("en", "Khoá API sai hoặc đã bị thu hồi")).toBe("Invalid or revoked API key");

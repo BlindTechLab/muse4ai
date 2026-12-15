@@ -3,14 +3,16 @@
  * the web app or the desktop app, so both packages can read the same content.
  */
 
-export type Locale = "en" | "vi";
-export const LOCALES: readonly Locale[] = ["en", "vi"] as const;
+export type Locale = "en" | "vi" | "zh";
+export const LOCALES: readonly Locale[] = ["en", "vi", "zh"] as const;
 export const DEFAULT_LOCALE: Locale = "en";
 
 /** Every visible string exists in both languages. */
 export interface L<T = string> {
   en: T;
   vi: T;
+  /** Simplified Chinese; optional while translation rolls out, pick() falls back to English. */
+  zh?: T;
 }
 
 export type Slug = string;

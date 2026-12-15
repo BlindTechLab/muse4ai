@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATALOG, CATALOG_PARTS } from "../src/shared/i18n/catalog";
+import { CATALOG, CATALOG_PARTS, CATALOG_ZH, CATALOG_ZH_PARTS } from "../src/shared/i18n/catalog";
 import { findCallKeys, findTexts } from "./i18nKeys";
 
 // Build 2.0 AC-I18N-03 — every Vietnamese UI text in the source has English, renderer text goes through t(), and the
@@ -60,6 +60,28 @@ describe("AC-I18N-03 translation coverage", () => {
     const seen = new Map<string, unknown>();
     const conflicts: string[] = [];
     for (const [part, cat] of Object.entries(CATALOG_PARTS))
+      for (const [k, v] of Object.entries(cat)) {
+        if (seen.has(k) && seen.get(k) !== v) conflicts.push(`${part}: ${JSON.stringify(k)}`);
+        seen.set(k, v);
+      }
+    expect(conflicts).toEqual([]);
+  });
+  it("every English key has a Chinese entry with the same placeholders, and zh parts do not disagree", () => {
+    const missing = Object.keys(CATALOG).filter((k) => CATALOG_ZH[k] === undefined);
+    expect(missing).toEqual([]);
+    const bad: string[] = [];
+    for (const [key, zh] of Object.entries(CATALOG_ZH)) {
+      if (typeof zh !== "string") continue;
+      const k = names(key, PH);
+      const plain = names(zh, PH);
+      for (const n of plain) if (!k.has(n)) bad.push(`${JSON.stringify(key)} → ${JSON.stringify(zh)} (unknown {${n}})`);
+      for (const n of k) if (!plain.has(n)) bad.push(`${JSON.stringify(key)} → ${JSON.stringify(zh)} (drops {${n}})`);
+      if (/\{\w+\|/.test(zh)) bad.push(`${JSON.stringify(key)} → ${JSON.stringify(zh)} (plural syntax left)`);
+    }
+    expect(bad, bad.join("\n")).toEqual([]);
+    const seen = new Map<string, unknown>();
+    const conflicts: string[] = [];
+    for (const [part, cat] of Object.entries(CATALOG_ZH_PARTS))
       for (const [k, v] of Object.entries(cat)) {
         if (seen.has(k) && seen.get(k) !== v) conflicts.push(`${part}: ${JSON.stringify(k)}`);
         seen.set(k, v);

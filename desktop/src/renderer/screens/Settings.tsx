@@ -361,7 +361,7 @@ function About() {
         <ul className="space-y-1.5 text-sm text-ink-2">
           {CREDITS.filter((c) => c.usedIn.includes("app")).map((c) => (
             <li key={c.id}>
-              <span className="font-medium text-ink">{c.name}</span> — {pick(c.note, getLocale())} <span className="font-mono text-xs text-ink-3">({c.license})</span>
+              <span className="font-medium text-ink">{c.name}</span> — {pick(c.note, getLocale() === "vi" ? "vi" : "en")} <span className="font-mono text-xs text-ink-3">({c.license})</span>
             </li>
           ))}
         </ul>

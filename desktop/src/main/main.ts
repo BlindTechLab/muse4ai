@@ -615,7 +615,7 @@ async function boot(): Promise<void> {
     roamingDir: paths.roaming,
     layout: detectInstall(process.execPath, app.getVersion()),
     autoCheck: () => coord.settings().updateCheck,
-    locale: () => getLocale(),
+    locale: () => (getLocale() === "vi" ? "vi" : "en"), // installer has no zh yet
     diskFree,
     inFlight: () => coord.inFlightCount(),
     spawnDetached: (file, args, opts) => {

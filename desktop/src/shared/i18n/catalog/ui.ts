@@ -4,6 +4,13 @@ import type { Catalog } from "../index";
 // Keys are the exact Vietnamese source texts (with {placeholders}); `{n|one|other}` picks the English plural.
 
 export default {
+  // Loanwords identical in Vietnamese/English; entries exist so zh can translate them.
+  "Studio": "Studio",
+  "Proxy": "Proxy",
+  "Prompt": "Prompt",
+  "Avatar": "Avatar",
+  "Video": "Video",
+  "Made by {name}": "Made by {name}",
   // renderer/screens/Settings.tsx — About card: the product's own sub-title.
   "Cầu nối AI agent — dùng được với Muse": "AI agent bridge — works with Muse",
   // renderer/App.tsx
